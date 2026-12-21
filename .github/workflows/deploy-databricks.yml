@@ -22,6 +22,18 @@ jobs:
       - name: Install Databricks CLI
         run: curl -fsSL https://raw.githubusercontent.com/databricks/setup-cli/main/install.sh | sh
 
+      - name: Check Databricks credentials
+        shell: bash
+        run: |
+          if [ -z "$DATABRICKS_HOST" ]; then
+            echo "::error::Missing GitHub Actions secret DATABRICKS_HOST"
+            exit 1
+          fi
+          if [ -z "$DATABRICKS_TOKEN" ]; then
+            echo "::error::Missing GitHub Actions secret DATABRICKS_TOKEN"
+            exit 1
+          fi
+
       - name: Validate bundle
         run: databricks bundle validate -t dev
 
