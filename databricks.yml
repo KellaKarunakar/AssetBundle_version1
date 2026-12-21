@@ -41,3 +41,13 @@ resources:
             python_file: ./even_number.py
             source: WORKSPACE
           environment_key: serverless
+
+        - task_key: run_palindrome_number
+          depends_on:
+            - task_key: run_even_number
+          spark_python_task:
+            python_file: ./palindrome_number.py
+            source: WORKSPACE
+            parameters:
+              - "{{job.parameters.number}}"
+          environment_key: serverless
