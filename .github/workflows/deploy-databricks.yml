@@ -12,8 +12,8 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     env:
-      DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
-      DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+      DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST || vars.DATABRICKS_HOST }}
+      DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN || vars.DATABRICKS_TOKEN }}
 
     steps:
       - name: Check out repository
@@ -26,11 +26,11 @@ jobs:
         shell: bash
         run: |
           if [ -z "$DATABRICKS_HOST" ]; then
-            echo "::error::Missing GitHub Actions secret DATABRICKS_HOST"
+            echo "::error::Missing DATABRICKS_HOST repository secret or variable"
             exit 1
           fi
           if [ -z "$DATABRICKS_TOKEN" ]; then
-            echo "::error::Missing GitHub Actions secret DATABRICKS_TOKEN"
+            echo "::error::Missing DATABRICKS_TOKEN repository secret or variable"
             exit 1
           fi
 
