@@ -1,14 +1,6 @@
 bundle:
   name: asset_bundle_version1
 
-variables:
-  node_type_id:
-    description: A node type available in your Databricks workspace
-    default: i3.xlarge
-  spark_version:
-    description: A runtime version available in your Databricks workspace
-    default: 13.3.x-scala2.12
-
 targets:
   dev:
     default: true
@@ -21,6 +13,10 @@ resources:
       parameters:
         - name: number
           default: "12"
+      environments:
+        - environment_key: serverless
+          spec:
+            environment_version: "2"
       tasks:
         - task_key: run_prime_number
           spark_python_task:
@@ -28,10 +24,7 @@ resources:
             source: WORKSPACE
             parameters:
               - "{{job.parameters.number}}"
-          new_cluster:
-            spark_version: ${var.spark_version}
-            node_type_id: ${var.node_type_id}
-            num_workers: 1
+          environment_key: serverless
 
         - task_key: run_adam_number
           depends_on:
@@ -39,10 +32,7 @@ resources:
           spark_python_task:
             python_file: ./adam_number.py
             source: WORKSPACE
-          new_cluster:
-            spark_version: ${var.spark_version}
-            node_type_id: ${var.node_type_id}
-            num_workers: 1
+          environment_key: serverless
 
         - task_key: run_even_number
           depends_on:
@@ -50,7 +40,4 @@ resources:
           spark_python_task:
             python_file: ./even_number.py
             source: WORKSPACE
-          new_cluster:
-            spark_version: ${var.spark_version}
-            node_type_id: ${var.node_type_id}
-            num_workers: 1
+          environment_key: serverless
